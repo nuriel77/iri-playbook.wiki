@@ -22,19 +22,20 @@
      * [Adding or Removing Neighbors](#adding-or-removing-neighbors)
  * [Full Node Remote Access](#full-node-remote-access)
      * [Limiting Remote Commands](#limiting-remote-commands)
+ * [Files and Locations](#files-and-locations)
+ * [Upgrade IRI](#upgrade-iri)
+ * [Replace Database](#replace-database)
+ * [Donations](#donations)
 
 
 
 # Welcome to the IOTA full node installation wiki!
 
-My first [tutorial](https://x-vps.com/blog/?p=111) has been written around August 2017. This tutorial is aimed at those who have at least some background working on the Linux command line (and was specifically written for CentOS).
+My first [tutorial](https://x-vps.com/blog/?p=111) I wrote around August 2017. Due to the exponential growth of the community and users who want to run their own full node, I thought it is a good time to write a new, more comprehensive tutorial.
 
-Since then, the IOTA community has grown exponentially and many new members want to join the effort and host their own full node.
-And, as suggested by many tutorials (and justifiably), Linux is the best way to go.
+I realized that it would be very helpful to write a new tutorial, one that aims at those who posses less, or almost no skills with Linux. As suggested by many other tutorials (and justifiably), Linux is the best way to go.
 
-I realized that it would be very helpful to write a new tutorial, one that aims at those who posses less, or almost no skills with Linux.
-
-In addition, I found that many tutorials lack some overall system configuration. For example, running IRI as an unprivileged user, configuring firewalls and so on.
+I found that many tutorials lack some basic system configuration and explanations. For example, running IRI as an unprivileged user, configuring firewalls, how to connect to it remotely and so on.
 
 A copy-paste tutorial is awesome, but as it so often happens, the user misses some basic technical explanation about the setup. While it is impossible to include a crash-course of Linux for the purpose of this tutorial, I will try to explain some basic concepts where I find that many users had troubles with.
 
@@ -379,3 +380,85 @@ REMOTE_LIMIT_API="removeNeighbors, addNeighbors, interruptAttachingToTangle, att
 On CentOS edit `/etc/sysconfig/iri`, in Ubuntu `/etc/default/iri`.
 This option excludes the commands in it for the remote connection. This is to protect your node.
 If you make changes to this option, you will have to restart IRI (`systemctl restart iri`).
+
+# Files and Locations
+Some files have been mentioned above. Here's an overview:
+
+IRI configuration file (changes require iri to restart)
+```sh
+Ubuntu: /etc/default/iri
+CentOS: /etc/sysconfig/iri
+```
+
+IOTA Peer Manager configuration file (changes require iota-pm restart)
+```sh
+Ubuntu: /etc/default/iota-pm
+CentOS: /etc/sysconfig/iota-pm
+```
+
+IRI installation path:
+```sh
+/var/lib/iri/target
+```
+# Maintenance
+Some maintenance information:
+
+## Upgrade IRI
+If a new version of IRI has been released, it should suffice to replace the jar file.
+The jar file is located e.g.:
+```sh
+/var/lib/iri/target/iri-1.4.1.2.jar
+```
+Let's say you downloaded a new version iri-1.6.2.jar (latest release is available [here](https://github.com/iotaledger/iri/releases/latest))
+You can download it to the directory:
+```sh
+cd /var/lib/iri/target/
+curl https://github.com/iotaledger/iri/releases/download/v1.6.2/original-iri-1.6.2.jar --output iri-1.6.2.jar
+```
+Then edit the IRI configuration file:
+In Ubuntu
+```sh
+/etc/default/iri
+```
+In CentOS
+```sh
+/etc/sysconfig/iri
+```
+And update the version line to match, e.g.:
+```sh
+IRI_VERSION=1.6.2
+```
+This requires a iri restart (systemctl restart iri).
+**Note**: The foundation normally announces additional information regarding upgrades, for example whether to use the `--rescan` flag etc. Such options can be specified in the `OPTIONS=""` value in the same file.
+
+## Replace Database
+At any time you can remove the existing database and start sync all over again. This is required if you know your database is corrupt (don't assume, use the community's help to verify such suspicion).
+You might have difficulties syncing (when database is large), some offer a full-synced database to use. BE CAREFUL! Make sure you confirm the source who is providing you a database to avoid deliberate corruption.
+
+First, stop iri:
+```sh
+systemctl stop iri
+```
+Then, remove the existing database:
+```sh
+rm -rf /var/lib/iri/target/mainnet*
+```
+
+If you got an archived database e.g. `db.tar.gz`, move it to the `/var/lib/iri/target` path:
+```sh
+mv db.tar.gz /var/lib/iri/target/
+```
+Then extract it:
+```sh
+tar zxvf db.tar.gz
+```
+It depends who archived the database and how she/he kept the path structure. Please consult the provider of the database to understand where and how to extract it to its proper location.
+
+Once the database is there, you can startup iri again: `systemctl start iri`
+
+# Donations
+If you liked this tutorial, and would like to leave a donation you can use this IOTA address:
+```sh
+LDWOMAW9IBFEPQ9DRMCIOLLOLVCWGT9OISWNXVQTXPQANRJNDRLNWZVITVBYLMVFSQQFNZXHXQYWLWHEXKWROI9FMZ
+```
+Thanks!

@@ -181,6 +181,8 @@ Just leave some room for the operating system and other processes.
 You will also be able to tweak this after the installation, so don't worry about it too much.
 
 ## Running the Playbook
+Two prerequisites here: you have already installed Ansible and cloned the playbook's repository.
+
 By default, the playbook will run locally on the server where you've cloned it to.
 You can run it:
 ```sh

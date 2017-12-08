@@ -407,6 +407,35 @@ ufw allow 14265/tcp
 
 Now you should be able to point your (desktop's) light wallet to your server's IP:port (e.g. 80.120.140.100:14265)
 
+## Tunneling Instead of Exposing Ports
+Another option for accessing IRI and/or the iota-pm GUI is to use a SSH tunnel.
+The benefit here is that you don't need to expose any of the ports or use the `--remote` flag. You use SSH to help you tunnel through its connection to the server in order to bind to the ports you need.
+
+What do you need to "forward" the iota-pm interface?
+* Your server's IP
+* The SSH port (22 by default in which case it doesn't need specifying)
+* The port on which iota-pm is listening
+* The port on which you want to access iota-pm on (let's just leave it the same as the one iota-pm is listening on)
+A default installation would have iota-pm listening on port 8011.
+
+Here is the tunnel we'd have to create (note that with Putty you also have an option to tunnel/port forward - check google!)
+```sh
+ssh -p <ssh port> -N -L <iota-pm-port>:localhost:<iota-pm-port> <user-name>@<server-ip>
+```
+Which would look like:
+```sh
+ssh -p 22 -N -L 8011:localhost:8011 root@<your-server-ip>
+```
+Once the command is running you will not see anything, but you can try to point your browser to `http://localhost:8011`.
+This should open up the web GUI (given iota-pm is in fact running on the server)
+
+To stop the tunnel simply press "Ctrl-C".
+
+You can do the same using the IRI API port (14265) and use a light wallet from your desktop to connect to `http://localhost:14265`.
+
+
+
+
 ## Limiting Remote Commands
 There's an option in the configuration file which works in conjunction with the `--remote` option:
 

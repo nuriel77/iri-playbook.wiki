@@ -212,8 +212,139 @@ systemctl restart iota-pm
 
 
 ## Checking Ports
-You can check if IRI and iota-pm are "listening" on the ports:
+
+IRI uses 3 ports by default:
+1. UDP neighbor peering port
+2. TCP neighbor peering port
+3. TCP API port (this is where a light wallet would connect to or iota peer manageR)
+
+You can check if IRI and iota-pm are "listening" on the ports, see the output you should expect:
 ```sh
 lsof -Pni|egrep "iri|iotapm"
+java     2297    iri   19u  IPv6  20331      0t0  UDP *:14600
+java     2297    iri   21u  IPv6  20334      0t0  TCP *:14600 (LISTEN)
+java     2297    iri   32u  IPv6  20345      0t0  TCP 127.0.0.1:14265 (LISTEN)
+node     2359 iotapm   12u  IPv4  21189      0t0  TCP 127.0.0.1:8011 (LISTEN)
 ```
 
+What does this tell us?
+1. * means all interfaces - from the example above we see that IRI is listening on ports TCP and UDP no. 14600
+2. IRI is listening for API (or wallet connections) on a local interface (not accessible from "outside") no. 14265
+3. Iota-PM is listening on local interface port no. 8011
+
+This is great. We can now tell new neighbors to connect to our IP (what is your IP? If you have a static IP - which a VPS most probably has - you can view it by issuing a `ip a`).
+
+For example:
+```sh
+# ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host
+       valid_lft forever preferred_lft forever
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 8950 qdisc pfifo_fast state UP qlen 1000
+    link/ether fa:16:3e:d6:6e:15 brd ff:ff:ff:ff:ff:ff
+    inet 10.50.0.24/24 brd 10.50.0.255 scope global dynamic eth0
+       valid_lft 83852sec preferred_lft 83852sec
+    inet6 fe80::c5f4:d95b:ba52:865c/64 scope link
+       valid_lft forever preferred_lft forever
+```
+See the IP address on `eth0`? (10.50.0.24) this is the IP address of the server.
+
+**Yes **- for those of you who've noticed, this example is a **private** address. But if you have a VPS you should have a public IP.
+
+I could tell neighbors to connect to my UDP port: `udp://10.50.0.14:14600` or to my TCP port: `tcp://10.50.0.14:14600`.
+
+Note that the playbook installation automatically configured the firewall to allow connections to these ports. If you happen to change those, you will have to allow the new ports in the firewall (if you choose to do so, check google for iptables or firewalld commands).
+
+## Checking IRI Full Node Status
+The tool `curl` can issue commands to the IRI API.
+For example, we can run:
+```sh
+curl -s http://localhost:14265 -X POST -H 'X-IOTA-API-Version: someval' -H 'Content-Type: application/json' -d '{"command": "getNodeInfo"}' | jq
+```
+The output you will see is JSON format.
+Using `jq` we can, for example, extract the fields of interest:
+```sh
+curl -s http://localhost:14265 -X POST -H 'X-IOTA-API-Version: someval' -H 'Content-Type: application/json' -d '{"command": "getNodeInfo"}' | jq '.latestSolidSubtangleMilestoneIndex, .latestMilestoneIndex'
+```
+
+Something worth mentioning is: if you've just started up your IRI node (or restarted) you will see a matching low number for both _latestSolidSubtangleMilestoneIndex_ and _latestMilestoneIndex_.
+This is expected, and after a while (10-15 minutes) your node should start syncing (given that you have neighbors).
+
+## Connecting to IOTA Peer Manager
+As you've seen above, iota-pm listens on the local interface by default.
+We can change this, and let it listen on the external IP so that we can connect our browser to it.
+
+Get your external IP address (see above: `ip a`)
+On CentOS, edit the file `/etc/sysconfig/iota-pm` (using nano or vi).
+On Ubuntu the file is here: `/etc/default/iota-pm`
+Change the line:
+```sh
+BIND="127.0.0.1:8011"
+```
+to:
+```sh
+BIND="<your external IP address>:8011"
+```
+and restart iota-pm:
+```sh
+systemctl restart iota-pm
+```
+Now, if you issue a `lsof -Pni|grep iotapm`, you should see it is listening on the external IP.
+
+You should be able to point your browser to this address, e.g. `http://<your-IP>:8011`.
+
+**NOTE** Do not leave iota-pm listening on this port, as this installation does not configure any security or authentication. Anyone can gain access to your iota-pm and mess up with your node.
+You can run iota-pm behind a proxy (nginx?) and add basic authentication to it.
+
+## Adding or Removing Neighbors
+In order to add neighbors you can use the iota Peer Manager.
+It adds the neighbor "on the fly", but you will also have to add the neighbor to the configuration file of IRI. The reason is that after a restart of IRI, any neighbors added with the peer manager will be gone.
+
+In CentOS you can add neighbors to the file:
+```sh
+/etc/sysconfig/iri
+```
+In Ubuntu:
+```sh
+/etc/default/iri
+```
+Edit the `IRI_NEIGHBORS=""` value as shown in the comment above.
+
+
+# IRI Remote
+IRI has a command-line argument ("option") `--remote`. What does it do?
+By default, IRI's API port will listen on the local interface (127.0.0.1). This doesn't allow to connect to it externally.
+By using the `--remote` option, you cause IRI to listen on the external IP.
+For example on CentOS edit `/etc/sysconfig/iri`, in Ubuntu `/etc/default/iri`.
+Find the line:
+```sh
+OPTIONS=""
+```
+and add `--remote` to it:
+```sh
+OPTIONS="--remote"
+```
+Then restart iri: `systemctl restart iri`
+After IRI initializes, you will see (by issuing `lsof -Pni|grep java`) that the API port is listening on your external IP.
+
+The playbook, by default is set to _not_ allow external communication to this port for security reasons. Should you want to allow this, you need to allow the port in the firewall.
+In CentOS:
+```sh
+firewall-cmd --add-port=14265/tcp --zone=public --permanent && firewall-cmd --reload
+```
+In Ubuntu:
+```sh
+ufw allow 14265/tcp
+```
+
+Now you should be able to point your (desktop's) light wallet to your server's IP:port (e.g. 80.120.140.100:14265)
+
+## IRI Remote Commands Limitation
+There's an option in the configuration file which works in conjunction with the `--remote` option:
+```REMOTE_LIMIT_API="removeNeighbors, addNeighbors, interruptAttachingToTangle, attachToTangle, getNeighbors"```
+On CentOS edit `/etc/sysconfig/iri`, in Ubuntu `/etc/default/iri`.
+This option excludes the commands in it for the remote connection. This is to protect your node.
+If you make changes to this option, you will have to restart IRI (`systemctl restart iri`).

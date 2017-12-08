@@ -284,7 +284,7 @@ node     2359 iotapm   12u  IPv4  21189      0t0  TCP 127.0.0.1:8011 (LISTEN)
 ```
 
 What does this tell us?
-1. * means all interfaces - from the example above we see that IRI is listening on ports TCP and UDP no. 14600
+1. `*:<port number>` means this port is listening on all interfaces - from the example above we see that IRI is listening on ports TCP and UDP no. 14600
 2. IRI is listening for API (or wallet connections) on a local interface (not accessible from "outside") no. 14265
 3. Iota-PM is listening on local interface port no. 8011
 

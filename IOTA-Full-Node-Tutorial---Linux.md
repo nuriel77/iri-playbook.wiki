@@ -4,12 +4,13 @@
 In this installation we:
 - Automate the majority of the installation
 - Take care of firewalls
-- Explain how to connect to stuff
-- Install IOTA Peer Manager and Configure it
+- Explain how to connect a wallet to your full node
+- Install IOTA Peer Manager
+- Make IOTA Peer Manager accessible via the browser
+- Password protect IOTA Peer Manager
 
 Work in progress:
-- Some FAQ
-- Make IOTA Peer Manager accessible with password via web server
+- Add some FAQ
 - Offer option to serve IRI API though the web server
 
 

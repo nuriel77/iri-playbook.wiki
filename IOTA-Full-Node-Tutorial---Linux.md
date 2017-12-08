@@ -94,6 +94,10 @@ It will install IRI and IOTA peer manager, a web GUI with which you can view you
 
 # The Requirements
 
+* [Virtual Private Server](#virtual-private-server)
+* [Operating System](#operating-system)
+* [Accessing the VPS](#accessing-the-vps)
+* [System User](#system-user)
 
 ## Virtual Private Server
 This is probably the best and most common option for running a full node.

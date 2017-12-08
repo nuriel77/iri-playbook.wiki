@@ -131,6 +131,12 @@ sudo apt-get install somepackage
 To prepare for running the automated "playbook" from this repository you require some basic packages.
 First, it is always a good practice to check for updates on the server.
 
+* [Update System Packages](#update-system-packages)
+* [Installing Ansible](#installaing-ansible)
+* [Cloning the Repository](#cloning-the-repository)
+* [Configuring Values](#configuring-values)
+* [Running the Playbook](#running-the-playbook)
+
 ## Update System Packages
 
 For **Ubuntu** we can type:
@@ -255,7 +261,15 @@ First, let's use the 'systemctl' utility to check status of iri (this is the mai
 
 Using the `systemctl status iri` we can see if the process is `Active: active (running)`.
 
-See examples below.
+See examples in the chapters below:
+
+* [Controlling IRI](#controlling-iri)
+* [Controlling IOTA Peer Manager](#controlling-iota-peer-manager)
+* [Checking Ports](#checking-ports)
+* [Checking IRI Full Node Status](#checking-iri-full-node-status)
+* [Connecting to IOTA Peer Manager](#connecting-to-iota-peer-manager)
+* [Adding or Removing Neighbors](#adding-or-removing-neighbors)
+
 
 ## Controlling IRI
 Check status:
@@ -438,6 +452,10 @@ ufw allow 14265/tcp
 
 Now you should be able to point your (desktop's) light wallet to your server's IP:port (e.g. 80.120.140.100:14265)
 
+More in this chapter:
+* [Tunneling Instead of Exposing Ports](#tunneling-instead-of-exposing-ports)
+* [Peer Manager Behind WebServer with Password](#peer-manager-behind-webserver-with-password)
+* [Limiting Remote Commands](#limiting-remote-commands)
 
 ## Tunneling Instead of Exposing Ports
 
@@ -517,7 +535,11 @@ IRI installation path:
 /var/lib/iri/target
 ```
 # Maintenance
-Some maintenance information:
+
+* [Upgrade IRI](#upgrade-iri)
+* [Check Database Size](#check-database-size)
+* [Check Logs](#check-logs)
+* [Replace Database](#replace-database)
 
 ## Upgrade IRI
 If a new version of IRI has been released, it should suffice to replace the jar file.

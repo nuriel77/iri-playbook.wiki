@@ -1,5 +1,7 @@
 # Welcome to the IOTA Full Node Installation wiki!
 
+***
+
 My first [tutorial](https://x-vps.com/blog/?p=111) I wrote around August 2017. Due to the exponential growth of the community and users who want to run their own full node, I thought it is a good time to write a new, more comprehensive tutorial.
 
 ### Why Another Tutorial?
@@ -79,6 +81,9 @@ Skip ahead to the [Installation](#installation) chapter, or if you already have 
 
 # Overview
 
+
+
+
 This tutorial will help you setup a full node on a Linux system (Ubuntu or CentOS).
 The git repository I have created includes an automated installation.
 I hope to be adding other distributions like Debian in the future.
@@ -86,6 +91,7 @@ I hope to be adding other distributions like Debian in the future.
 It will install IRI and IOTA peer manager, a web GUI with which you can view your neighbors, add or remove neighbors, view the sync etc.
 
 # The Requirements
+
 
 ## Virtual Private Server
 This is probably the best and most common option for running a full node.
@@ -469,9 +475,7 @@ You can do the same using the IRI API port (14265) and use a light wallet from y
 
 ## Peer Manager Behind WebServer with Password
 
-A community member has added this tutorial on how you can serve iota-pm and lock it with a password:
-
-[https://gist.github.com/robertkellermann/6c5e53acb3de392e45ff736d4b531a9d](iota-pm password protected)
+A community member has added this tutorial on how you can serve iota-pm and lock it with a password: [https://gist.github.com/robertkellermann/6c5e53acb3de392e45ff736d4b531a9d](iota-pm password protected)
 
 Note that this tutorial is specifically for **Ubuntu**. I will try to add some **CentOS** instructions in the future.
 Also note that since you already have iota-pm installed you can skip to the part of the web-server.

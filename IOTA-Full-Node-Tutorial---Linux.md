@@ -94,7 +94,10 @@ Given you are the owner of the server, you should either have direct access to t
 It is often recommended to run all commands as the privileges user, prefixing the commands with 'sudo'. In this tutorial I will leave it to the user to decide. 
 
 If you accessed the server as a privileged user, and want to become 'root', you can issue a `sudo su -`.
-Otherwise, you will have to prefix most commands with `sudo`, e.g. `sudo apt-get install somepackage`.
+Otherwise, you will have to prefix most commands with `sudo`, e.g. 
+```sh
+sudo apt-get install somepackage
+```
 
 
 # Installation
@@ -104,11 +107,11 @@ First, it is always a good practice to check for updates on the server.
 
 ## Update System Packages
 
-For Ubuntu we can type:
+For **Ubuntu** we can type:
 ```sh
 apt-get update
 ```
-and for CentOS:
+and for **CentOS**:
 ```
 yum update
 ```
@@ -118,7 +121,7 @@ This will search for any packages to update on the system and require you to con
 ### Reboot Required?
 Sometimes it is required to reboot the system after these updates (e.g. kernel updated).
 
-For **Ubuntu **we can check if a reboot is required. Issue the command `ls -l /var/run/reboot-required`
+For **Ubuntu** we can check if a reboot is required. Issue the command `ls -l /var/run/reboot-required`
 ```sh
 # ls -l /var/run/reboot-required
 -rw-r--r-- 1 root root 32 Dec  8 10:09 /var/run/reboot-required
@@ -155,14 +158,14 @@ This repository contains what Ansible refers to as a "Playbook" which is a set o
 This playbook installs required dependencies, the IOTA IRI package and IOTA Peer Manager.
 In addition, it configures firewalls and places some handy files for us to control these services.
 
-To install Ansible on Ubuntu I refer to the [official documentation](http://docs.ansible.com/ansible/latest/intro_installation.html#latest-releases-via-apt-ubuntu):
+To install Ansible on **Ubuntu** I refer to the [official documentation](http://docs.ansible.com/ansible/latest/intro_installation.html#latest-releases-via-apt-ubuntu):
 ```sh
 apt-get install software-properties-common
 apt-add-repository ppa:ansible/ansible
 apt-get install ansible git
 ```
 
-For CentOS, simply run:
+For **CentOS**, simply run:
 ```sh
 yum install ansible git nano -y
 ```
@@ -170,19 +173,23 @@ You will notice I've added 'git' which is required (at least on CentOS it doesn'
 In addition, I've added 'nano' which is helpful for beginners to edit files with (use vi or vim if you are adventurous).
 
 ## Cloning the Repository
-Issue a `git clone https://github.com/nuriel77/iri-playbook.git && cd iri-playbook`
+To clone, run:
+```sh
+git clone https://github.com/nuriel77/iri-playbook.git && cd iri-playbook
+```
 This will pull the repository to the directory in which you are and move you into the repository's directory.
 
 ## Configuring Values
 There are some values you can tweak before the installation runs.
 There are two files you can edit:
 ```sh
-nano group_vars/all/iri.yml
+group_vars/all/iri.yml
 ```
 and
 ```sh
-nano group_vars/all/iotapm.yml
+group_vars/all/iotapm.yml
 ```
+(Use 'nano' or 'vi' to edit the files)
 
 These files have comments above each option to help you figure out if anything needs to be modified.
 In particular, look at the `iri_java_mem` and `iri_init_java_mem`. Depending on how much RAM your server has, you should set these accordingly.
@@ -292,7 +299,7 @@ This is great. We can now tell new neighbors to connect to our IP (what is your 
 
 For example:
 ```sh
-# ip a
+ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -308,7 +315,7 @@ For example:
 ```
 See the IP address on `eth0`? (10.50.0.24) this is the IP address of the server.
 
-**Yes **- for those of you who've noticed, this example is a **private** address. But if you have a VPS you should have a public IP.
+**Yes** - for those of you who've noticed, this example is a **private** address. But if you have a VPS you should have a public IP.
 
 I could tell neighbors to connect to my UDP port: `udp://10.50.0.14:14600` or to my TCP port: `tcp://10.50.0.14:14600`.
 
@@ -352,7 +359,8 @@ Now, if you issue a `lsof -Pni|grep iotapm`, you should see it is listening on t
 
 You should be able to point your browser to this address, e.g. `http://<your-IP>:8011`.
 
-**NOTE** Do not leave iota-pm listening on this port, as this installation does not configure any security or authentication. Anyone can gain access to your iota-pm and mess up with your node.
+**NOTE** Do not leave iota-pm on when you are finished using it. This installation does not configure any security or authentication. Anyone can gain access to your iota-pm and mess up with your node.
+
 You can run iota-pm behind a proxy (nginx?) and add basic authentication to it.
 
 ## Adding or Removing Neighbors
@@ -387,11 +395,12 @@ Then restart iri: `systemctl restart iri`
 After IRI initializes, you will see (by issuing `lsof -Pni|grep java`) that the API port is listening on your external IP.
 
 The playbook, by default is set to _not_ allow external communication to this port for security reasons. Should you want to allow this, you need to allow the port in the firewall.
-In CentOS:
+
+In **CentOS**:
 ```sh
 firewall-cmd --add-port=14265/tcp --zone=public --permanent && firewall-cmd --reload
 ```
-In Ubuntu:
+In **Ubuntu**:
 ```sh
 ufw allow 14265/tcp
 ```

@@ -54,6 +54,7 @@ Good luck!
      * [Adding or Removing Neighbors](#adding-or-removing-neighbors)
  * [Full Node Remote Access](#full-node-remote-access)
      * [Tunneling Instead of Exposing Ports](#tunneling-instead-of-exposing-ports)
+     * [Peer Manager Behind WebServer with Password](#peer-manager-behind-webserver-with-password)
      * [Limiting Remote Commands](#limiting-remote-commands)
  * [Files and Locations](#files-and-locations)
  * [Maintenance](#maintenance)
@@ -425,6 +426,7 @@ ufw allow 14265/tcp
 
 Now you should be able to point your (desktop's) light wallet to your server's IP:port (e.g. 80.120.140.100:14265)
 
+
 ## Tunneling Instead of Exposing Ports
 
 Another option for accessing IRI and/or the iota-pm GUI is to use a SSH tunnel.
@@ -465,7 +467,14 @@ To stop the tunnel simply press "Ctrl-C".
 You can do the same using the IRI API port (14265) and use a light wallet from your desktop to connect to `http://localhost:14265`.
 
 
+## Peer Manager Behind WebServer with Password
 
+A community member has added this tutorial on how you can serve iota-pm and lock it with a password:
+
+[https://gist.github.com/robertkellermann/6c5e53acb3de392e45ff736d4b531a9d](iota-pm password protected)
+
+Note that this tutorial is specifically for **Ubuntu**. I will try to add some **CentOS** instructions in the future.
+Also note that since you already have iota-pm installed you can skip to the part of the web-server.
 
 ## Limiting Remote Commands
 There's an option in the configuration file which works in conjunction with the `--remote` option:

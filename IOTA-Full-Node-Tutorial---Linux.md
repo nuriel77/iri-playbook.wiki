@@ -1,3 +1,4 @@
+
 # Welcome to the IOTA Full Node Installation wiki!
 
 In this installation we:
@@ -37,7 +38,7 @@ Work in progress:
      * [Connecting to IOTA Peer Manager](#connecting-to-iota-peer-manager)
      * [Adding or Removing Neighbors](#adding-or-removing-neighbors)
  * [Full Node Remote Access](#full-node-remote-access)
-     * [Tunneling Instead of Exposing Ports](#tunneling-instead-of-exposing-ports)
+     * [Tunneling IRI API for Wallet Connection](#tunneling-iri-api-for-wallet-connection)
      * [Peer Manager Behind WebServer with Password](#peer-manager-behind-webserver-with-password)
      * [Limiting Remote Commands](#limiting-remote-commands)
  * [Files and Locations](#files-and-locations)
@@ -393,7 +394,7 @@ BIND="127.0.0.1:8011"
 ```
 to:
 ```sh
-BIND="<your external IP address>:8011"
+BIND="your-external-IP-address:8011"
 ```
 and restart iota-pm:
 ```sh
@@ -401,11 +402,12 @@ systemctl restart iota-pm
 ```
 Now, if you issue a `lsof -Pni|grep iotapm`, you should see it is listening on the external IP.
 
-You should be able to point your browser to this address, e.g. `http://<your-IP>:8011`.
+You should be able to point your browser to this address, e.g. `http://your-IP:8011`.
 
 **NOTE** Do not leave iota-pm on when you are finished using it. This installation does not configure any security or authentication. Anyone can gain access to your iota-pm and mess up with your node.
 
-You can run iota-pm behind a proxy (nginx?) and add basic authentication to it.
+### Update
+For IOTA Peer Manager, this installation has already configured it to be accessible via a webserver. See [Peer Manager Behind WebServer with Password](#peer-manager-behind-webserver-with-password)
 
 ## Adding or Removing Neighbors
 In order to add neighbors you can use the iota Peer Manager.
@@ -457,11 +459,11 @@ ufw allow 14265/tcp
 Now you should be able to point your (desktop's) light wallet to your server's IP:port (e.g. 80.120.140.100:14265)
 
 More in this chapter:
-* [Tunneling Instead of Exposing Ports](#tunneling-instead-of-exposing-ports)
+* [Tunneling IRI API for Wallet Connection](#tunneling-iri-api-for-wallet-connection)
 * [Peer Manager Behind WebServer with Password](#peer-manager-behind-webserver-with-password)
 * [Limiting Remote Commands](#limiting-remote-commands)
 
-## Tunneling Instead of Exposing Ports
+## Tunneling IRI API for Wallet Connection
 
 Another option for accessing IRI and/or the iota-pm GUI is to use a SSH tunnel.
 
@@ -469,18 +471,22 @@ An SSH tunnel is created from your computer (desktop/laptop) towards the server.
 
 The benefit here is that you don't need to expose any of the ports or use the `--remote` flag. You use SSH to help you tunnel through its connection to the server in order to bind to the ports you need.
 
-What do you need to "forward" the iota-pm interface?
+### Note
+For IOTA Peer Manager, this installation has already configured it to be accessible via a webserver. See [Peer Manager Behind WebServer with Password](#peer-manager-behind-webserver-with-password)
+
+
+What do you need to "forward" the IRI API?
 * Your server's IP
 * The SSH port (22 by default in which case it doesn't need specifying)
-* The port on which iota-pm is listening
-* The port on which you want to access iota-pm on (let's just leave it the same as the one iota-pm is listening on)
-A default installation would have iota-pm listening on port 8011.
+* The port on which IRI API is listening
+* The port on which you want to access IRI API on (let's just leave it the same as the one IRI API is listening on)
+A default installation would have IRI API listening on TCP port 14265.
 
 
 In order to create the tunnel you need to run the commands below **from** your laptop/desktop and not on the server where IRI is running.
 
 ### Windows Desktop/Laptop
-You can use Putty to create the tunnel/port forward - you can use [this example](http://realprogrammers.com/how_to/set_up_an_ssh_tunnel_with_putty.html) to get you going, just replace the MySQL 3306 port with that of IRI or iota-pm (depending on which one you want to connect to).
+You can use Putty to create the tunnel/port forward - you can use [this example](http://realprogrammers.com/how_to/set_up_an_ssh_tunnel_with_putty.html) to get you going, just replace the MySQL 3306 port with that of IRI API.
 
 ### Any type of bash command line (Mac/Linux/Windows bash)
 Here is the tunnel we'd have to create (run this on our laptop/desktop)
@@ -489,12 +495,12 @@ ssh -p <ssh port> -N -L <iota-pm-port>:localhost:<iota-pm-port> <user-name>@<ser
 ```
 Which would look like:
 ```sh
-ssh -p 22 -N -L 8011:localhost:8011 root@<your-server-ip>
+ssh -p 22 -N -L 14265:localhost:14265 root@<your-server-ip>
 ```
 Should it ask you for host key verification, reply 'yes'.
 
-Once the command is running you will not see anything, but you can try to point your browser to `http://localhost:8011`.
-This should open up the web GUI (given iota-pm is in fact running on the server)
+Once the command is running you will not see anything, but you can connect with your wallet.
+Edit your wallet's "Edit Node Configuration" to point to a custom host and use `http://localhost:14265` as address.
 
 To stop the tunnel simply press "Ctrl-C".
 
@@ -502,11 +508,13 @@ You can do the same using the IRI API port (14265) and use a light wallet from y
 
 
 ## Peer Manager Behind WebServer with Password
+This installation also configured a webserver (nginx) to help access IOTA Peer Manager.
+It also locks the page using a password, one which you probably configured earlier during the installation steps.
 
-A community member has added this tutorial on how you can serve iota-pm and lock it with a password: https://gist.github.com/robertkellermann/6c5e53acb3de392e45ff736d4b531a9d
+The IOTA Peer Manager can be accessed if you point your browser to: `http://your-server-ip:8811`.
 
-Note that this tutorial is specifically for **Ubuntu**. I will try to add some **CentOS** instructions in the future.
-Also note that since you already have iota-pm installed you can skip to the part of the web-server.
+Note: The port 8811 will be configured by default unless you changed this before the installation in the variables file.
+
 
 ## Limiting Remote Commands
 There's an option in the configuration file which works in conjunction with the `--remote` option:

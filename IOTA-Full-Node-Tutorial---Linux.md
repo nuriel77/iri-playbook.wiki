@@ -31,6 +31,7 @@ Work in progress:
      * [Installing Ansible](#installaing-ansible)
      * [Cloning the Repository](#cloning-the-repository)
      * [Configuring Values](#configuring-values)
+         * [Set IOTA PM Access Password](#set-iota-pm-access-password)
      * [Running the Playbook](#running-the-playbook)
  * [Post Installation](#post-installation)
      * [Controlling IRI](#controlling-iri)
@@ -142,6 +143,7 @@ First, it is always a good practice to check for updates on the server.
 * [Installing Ansible](#installaing-ansible)
 * [Cloning the Repository](#cloning-the-repository)
 * [Configuring Values](#configuring-values)
+    * [Set IOTA PM Access Password](#set-iota-pm-access-password)
 * [Running the Playbook](#running-the-playbook)
 
 ## Update System Packages
@@ -240,6 +242,27 @@ iri_init_java_mem: 256
 ```
 Just leave some room for the operating system and other processes.
 You will also be able to tweak this after the installation, so don't worry about it too much.
+
+### Set IOTA PM Access Password
+Very important value to set before the installation is the password and/or username with which you can access IOTA Peer Manager on the browser.
+
+Edit the `group_vars/all/iotapm.yml` file and set a user and (strong!) password of your choice:
+```sh
+iotapm_nginx_user: someuser
+iotapm_nginx_password: 'put-a-strong-password-here'
+```
+
+If you already finished the installation and would like to add an additional user to access IOTA PM, run:
+```sh
+htpasswd /etc/nginx/.htpasswd newuser
+```
+Replace 'newuser' with the user name of your choice. You will be prompted for a password.
+
+To remove a user from authenticating:
+```sh
+htpasswd -D /etc/nginx/.htpasswd username
+```
+
 
 ## Running the Playbook
 Two prerequisites here: you have already installed Ansible and cloned the playbook's repository.
@@ -447,7 +470,7 @@ OPTIONS="--remote"
 Then restart iri: `systemctl restart iri`
 After IRI initializes, you will see (by issuing `lsof -Pni|grep java`) that the API port is listening on your external IP.
 
-**NOTE**: The playbook by default is set to _not_ allow external communication to this port for security reasons. Should you want to allow this, you need to allow the port in the firewall.
+**NOTE**: By default, the playbook is set to _not_ allow external communication to this port for security reasons. Should you want to allow this, you need to allow the port in the firewall.
 
 In **CentOS**:
 ```sh
@@ -469,9 +492,9 @@ More in this chapter:
 
 Another option for accessing IRI and/or the iota-pm GUI is to use a SSH tunnel.
 
-An SSH tunnel is created from your computer (desktop/laptop) towards the server.
+SSH tunnel is created within a SSH connection from your computer (desktop/laptop) towards the server.
 
-The benefit here is that you don't need to expose any of the ports or use the `--remote` flag. You use SSH to help you tunnel through its connection to the server in order to bind to the ports you need.
+The benefit here is that you don't have to expose any of the ports or use the `--remote` flag. You use SSH to help you tunnel through its connection to the server in order to bind to the ports you need.
 
 ### Note
 For IOTA Peer Manager, this installation has already configured it to be accessible via a webserver. See [Peer Manager Behind WebServer with Password](#peer-manager-behind-webserver-with-password)

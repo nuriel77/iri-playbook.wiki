@@ -405,6 +405,12 @@ Something worth mentioning is: if you've just started up your IRI node (or resta
 This is expected, and after a while (10-15 minutes) your node should start syncing (given that you have neighbors).
 
 ## Connecting to IOTA Peer Manager
+
+### Update
+For IOTA Peer Manager, this installation has already configured it to be accessible via a webserver. See [Peer Manager Behind WebServer with Password](#peer-manager-behind-webserver-with-password)
+
+The following section is therefore optional.
+
 As you've seen above, iota-pm listens on the local interface by default.
 We can change this, and let it listen on the external IP so that we can connect our browser to it.
 
@@ -429,8 +435,6 @@ You should be able to point your browser to this address, e.g. `http://your-IP:8
 
 **NOTE** Do not leave iota-pm on when you are finished using it. This installation does not configure any security or authentication. Anyone can gain access to your iota-pm and mess up with your node.
 
-### Update
-For IOTA Peer Manager, this installation has already configured it to be accessible via a webserver. See [Peer Manager Behind WebServer with Password](#peer-manager-behind-webserver-with-password)
 
 ## Adding or Removing Neighbors
 In order to add neighbors you can use the iota Peer Manager.

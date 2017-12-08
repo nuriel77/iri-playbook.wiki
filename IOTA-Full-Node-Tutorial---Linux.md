@@ -11,6 +11,12 @@ I found that many tutorials lack some basic system configuration and explanation
 
 A copy-paste tutorial is awesome, but as it so often happens, the user misses some basic technical explanation about the setup. While it is impossible to include a crash-course of Linux for the purpose of this tutorial, I will try to explain some basic concepts where I find that many users had troubles with.
 
+So to sum it up, in this tutorial we:
+- Take care of firewalls
+- Explain how to connect to stuff
+- Automate the majority of the installation
+- Install IOTA Peer Manager 
+
 ### Disclaimer
 This tutorial is based on the repository's Ansible-playbook I provided. It has been tested on CentOS 7.4 and Ubuntu 16.04.
 

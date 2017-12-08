@@ -5,7 +5,11 @@ In this installation we:
 - Take care of firewalls
 - Explain how to connect to stuff
 - Install IOTA Peer Manager and Configure it
-- Offer some FAQ
+
+Work in progress:
+- Some FAQ
+- Make IOTA Peer Manager accessible with password via web server
+- Offer option to serve IRI API though the web server
 
 
 ***

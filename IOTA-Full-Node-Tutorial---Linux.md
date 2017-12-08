@@ -22,6 +22,14 @@ Feel free to comment, create issues or contact me on IOTA's slack channel (nurie
 
 Good luck!
 
+
+
+
+
+***
+
+
+
 #### Table of Contents 
 
  * [Overview](#overview)
@@ -56,6 +64,10 @@ Good luck!
  * [Donations](#donations)
 
 
+
+
+
+***
 
 
 
@@ -380,8 +392,13 @@ Edit the `IRI_NEIGHBORS=""` value as shown in the comment above.
 
 
 # Full Node Remote Access
+
+There are basically two ways you can connect to the full node remotely. One is describe here, the other in the 'tunneling' chapter below.
+
 IRI has a command-line argument ("option") `--remote`. What does it do?
 By default, IRI's API port will listen on the local interface (127.0.0.1). This doesn't allow to connect to it externally.
+
+
 By using the `--remote` option, you cause IRI to listen on the external IP.
 For example on CentOS edit `/etc/sysconfig/iri`, in Ubuntu `/etc/default/iri`.
 Find the line:
@@ -395,7 +412,7 @@ OPTIONS="--remote"
 Then restart iri: `systemctl restart iri`
 After IRI initializes, you will see (by issuing `lsof -Pni|grep java`) that the API port is listening on your external IP.
 
-The playbook, by default is set to _not_ allow external communication to this port for security reasons. Should you want to allow this, you need to allow the port in the firewall.
+**NOTE**: The playbook by default is set to _not_ allow external communication to this port for security reasons. Should you want to allow this, you need to allow the port in the firewall.
 
 In **CentOS**:
 ```sh
@@ -409,7 +426,11 @@ ufw allow 14265/tcp
 Now you should be able to point your (desktop's) light wallet to your server's IP:port (e.g. 80.120.140.100:14265)
 
 ## Tunneling Instead of Exposing Ports
+
 Another option for accessing IRI and/or the iota-pm GUI is to use a SSH tunnel.
+
+An SSH tunnel is created from your computer (desktop/laptop) towards the server.
+
 The benefit here is that you don't need to expose any of the ports or use the `--remote` flag. You use SSH to help you tunnel through its connection to the server in order to bind to the ports you need.
 
 What do you need to "forward" the iota-pm interface?
@@ -419,7 +440,12 @@ What do you need to "forward" the iota-pm interface?
 * The port on which you want to access iota-pm on (let's just leave it the same as the one iota-pm is listening on)
 A default installation would have iota-pm listening on port 8011.
 
-Here is the tunnel we'd have to create (note that with Putty you also have an option to tunnel/port forward - check google!)
+
+In order to create the tunnel you need to run the commands below **from** your laptop/desktop and not on the server where IRI is running.
+
+For Windows, you can use Putty to create the tunnel/port forward - please check google on how to do this.
+
+Here is the tunnel we'd have to create (run this on our laptop/desktop)
 ```sh
 ssh -p <ssh port> -N -L <iota-pm-port>:localhost:<iota-pm-port> <user-name>@<server-ip>
 ```

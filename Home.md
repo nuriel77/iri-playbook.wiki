@@ -2,6 +2,7 @@
 
  * [Welcome](#welcome-to-the-IOTA-full-node-installation-wiki!)
  * [Overview](#overview)
+ * [Getting Started Quickly](#getting-started-quickly)
  * [The Requirements](#the-requirements)
      * [Virtual Private Server](#virtual-private-server)
      * [Operating System](#operating-system)
@@ -33,13 +34,18 @@
 
 My first [tutorial](https://x-vps.com/blog/?p=111) I wrote around August 2017. Due to the exponential growth of the community and users who want to run their own full node, I thought it is a good time to write a new, more comprehensive tutorial.
 
-I realized that it would be very helpful to write a new tutorial, one that aims at those who posses less, or almost no skills with Linux. As suggested by many other tutorials (and justifiably), Linux is the best way to go.
+I am hoping this tutorial will come in handy for those who posses less or almost no skills with Linux. And indeed, this tutorial focuses on Linux -- as suggested by many other tutorials (and justifiably), Linux is the best way to go.
 
-I found that many tutorials lack some basic system configuration and explanations. For example, running IRI as an unprivileged user, configuring firewalls, how to connect to it remotely and so on.
+I found that many tutorials lack some basic system configuration and explanations thereof. For example, running IRI as an unprivileged user, configuring firewalls, how to connect to it remotely and so on.
 
 A copy-paste tutorial is awesome, but as it so often happens, the user misses some basic technical explanation about the setup. While it is impossible to include a crash-course of Linux for the purpose of this tutorial, I will try to explain some basic concepts where I find that many users had troubles with.
 
 For some details I will leave it to you to google (for example, how to SSH access your server). Otherwise the tutorial becomes too lofty.
+
+
+# Getting Started Quickly
+You can skip most of the information in this tutorial should you wish to do so.
+Skip ahead to the [Installation](#installation) chapter, or if you already have Ansible installed, skip to [Running the Playbook](#running-the-playbook).
 
 
 # Overview

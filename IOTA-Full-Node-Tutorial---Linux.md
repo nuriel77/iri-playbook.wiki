@@ -443,7 +443,7 @@ A default installation would have iota-pm listening on port 8011.
 
 In order to create the tunnel you need to run the commands below **from** your laptop/desktop and not on the server where IRI is running.
 
-For Windows, you can use Putty to create the tunnel/port forward - please check google on how to do this.
+For Windows, you can use Putty to create the tunnel/port forward - you can use [this example](http://realprogrammers.com/how_to/set_up_an_ssh_tunnel_with_putty.html) to get you going.
 
 Here is the tunnel we'd have to create (run this on our laptop/desktop)
 ```sh
@@ -453,6 +453,8 @@ Which would look like:
 ```sh
 ssh -p 22 -N -L 8011:localhost:8011 root@<your-server-ip>
 ```
+Should it ask you for host key verification, reply 'yes'.
+
 Once the command is running you will not see anything, but you can try to point your browser to `http://localhost:8011`.
 This should open up the web GUI (given iota-pm is in fact running on the server)
 

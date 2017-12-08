@@ -1,15 +1,26 @@
-# Welcome to the IOTA full node installation wiki!
+# Welcome to the IOTA Full Node Installation wiki!
 
 My first [tutorial](https://x-vps.com/blog/?p=111) I wrote around August 2017. Due to the exponential growth of the community and users who want to run their own full node, I thought it is a good time to write a new, more comprehensive tutorial.
 
+### Why Another Tutorial?
 I am hoping this tutorial will come in handy for those who posses less or almost no skills with Linux. And indeed, this tutorial focuses on Linux -- as suggested by many other tutorials (and justifiably), Linux is the best way to go.
 
 I found that many tutorials lack some basic system configuration and explanations thereof. For example, running IRI as an unprivileged user, configuring firewalls, how to connect to it remotely and so on.
 
 A copy-paste tutorial is awesome, but as it so often happens, the user misses some basic technical explanation about the setup. While it is impossible to include a crash-course of Linux for the purpose of this tutorial, I will try to explain some basic concepts where I find that many users had troubles with.
 
+### Disclaimer
+This tutorial is based on the repository's Ansible-playbook I provided. It has been tested on CentOS 7.4 and Ubuntu 16.04.
+
+This tutorial does not include information on how to harden security on your server.
+
 For some details I will leave it to you to google (for example, how to SSH access your server). Otherwise the tutorial becomes too lofty.
 
+I recommend that you use SSH key authentication to your server, disable root SSH access and disable password authentication. In addition, do not expose firewall ports if not necessary.
+
+Feel free to comment, create issues or contact me on IOTA's slack channel (nuriel77) for advice and information.
+
+Good luck!
 
 #### Table of Contents 
 
@@ -36,8 +47,11 @@ For some details I will leave it to you to google (for example, how to SSH acces
  * [Full Node Remote Access](#full-node-remote-access)
      * [Limiting Remote Commands](#limiting-remote-commands)
  * [Files and Locations](#files-and-locations)
- * [Upgrade IRI](#upgrade-iri)
- * [Replace Database](#replace-database)
+ * [Maintenance](#maintenance)
+     * [Upgrade IRI](#upgrade-iri)
+     * [Check Database Size](#check-database-size)
+     * [Check Logs](#check-logs)
+     * [Replace Database](#replace-database)
  * [Donations](#donations)
 
 
@@ -196,6 +210,11 @@ ansible-playbook -i inventory -v site.yml
 
 This can take a while as it has to install packages, download IRI and compile it.
 Hopefully this succeeds without any errors (create a git Issue if it does, I will try to help).
+
+Please go over the Post Installation chapters to verify everything is working properly and start adding your first neighbors!
+
+Also note that after having added neighbors, it might take some time to fully sync the node.
+
 
 # Post Installation
 We can run a few checks to verify everything is running as expected.
@@ -439,6 +458,25 @@ IRI_VERSION=1.6.2
 ```
 This requires a iri restart (systemctl restart iri).
 **Note**: The foundation normally announces additional information regarding upgrades, for example whether to use the `--rescan` flag etc. Such options can be specified in the `OPTIONS=""` value in the same file.
+
+## Check Database Size
+You can check the size of the database:
+```sh
+# du -hs /var/lib/iri/target/mainnetdb/
+4.9G    /var/lib/iri/target/mainnetdb/
+```
+
+## Check Logs
+Follow the last 50 lines of the log (iri):
+```sh
+journalctl -n 50 -f -u iri
+```
+For iota-pm:
+```sh
+journalctl -n 50 -f -u iota-pm
+```
+Click 'Ctrl-C' to stop following and return to the prompt.
+
 
 ## Replace Database
 At any time you can remove the existing database and start sync all over again. This is required if you know your database is corrupt (don't assume, use the community's help to verify such suspicion).

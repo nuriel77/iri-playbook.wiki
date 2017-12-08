@@ -21,6 +21,7 @@
      * [Adding or Removing Neighbors](#adding-or-removing-neighbors)
  * [Full Node Remote Access](#full-node-remote-access)
      * [Tunneling Instead of Exposing Ports](#tunneling-instead-of-exposing-ports)
+     * [Peer Manager Behind WebServer with Password](#peer-manager-behind-webserver-with-password)
      * [Limiting Remote Commands](#limiting-remote-commands)
  * [Files and Locations](#files-and-locations)
  * [Upgrade IRI](#upgrade-iri)

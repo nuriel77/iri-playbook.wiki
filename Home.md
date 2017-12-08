@@ -345,7 +345,9 @@ Now you should be able to point your (desktop's) light wallet to your server's I
 ## IRI Remote Commands Limitation
 There's an option in the configuration file which works in conjunction with the `--remote` option:
 
-```REMOTE_LIMIT_API="removeNeighbors, addNeighbors, interruptAttachingToTangle, attachToTangle, getNeighbors"```
+```sh
+REMOTE_LIMIT_API="removeNeighbors, addNeighbors, interruptAttachingToTangle, attachToTangle, getNeighbors"
+```
 
 On CentOS edit `/etc/sysconfig/iri`, in Ubuntu `/etc/default/iri`.
 This option excludes the commands in it for the remote connection. This is to protect your node.

@@ -475,7 +475,7 @@ You can do the same using the IRI API port (14265) and use a light wallet from y
 
 ## Peer Manager Behind WebServer with Password
 
-A community member has added this tutorial on how you can serve iota-pm and lock it with a password: [https://gist.github.com/robertkellermann/6c5e53acb3de392e45ff736d4b531a9d](iota-pm password protected)
+A community member has added this tutorial on how you can serve iota-pm and lock it with a password: https://gist.github.com/robertkellermann/6c5e53acb3de392e45ff736d4b531a9d
 
 Note that this tutorial is specifically for **Ubuntu**. I will try to add some **CentOS** instructions in the future.
 Also note that since you already have iota-pm installed you can skip to the part of the web-server.

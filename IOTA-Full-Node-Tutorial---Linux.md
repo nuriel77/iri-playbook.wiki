@@ -13,6 +13,7 @@ In this installation we:
 Work in progress:
 - Add some FAQ
 - Offer option to serve IRI API though the web server
+- Add some handy utility scripts
 
 
 ***

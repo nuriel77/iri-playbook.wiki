@@ -51,6 +51,7 @@ Work in progress:
      * [Check Database Size](#check-database-size)
      * [Check Logs](#check-logs)
      * [Replace Database](#replace-database)
+ * [FAQ](#faq)
  * [Donations](#donations)
 
 
@@ -629,29 +630,74 @@ Click 'Ctrl-C' to stop following and return to the prompt.
 
 
 ## Replace Database
-At any time you can remove the existing database and start sync all over again. This is required if you know your database is corrupt (don't assume, use the community's help to verify such suspicion).
-You might have difficulties syncing (when database is large), some offer a full-synced database to use. BE CAREFUL! Make sure you confirm the source who is providing you a database to avoid deliberate corruption.
+At any time you can remove the existing database and start sync all over again. This is required if you know your database is corrupt (don't assume, use the community's help to verify such suspicion) or if you want your node to sync more quickly.
 
-First, stop iri:
+Check the [FAQ](#where-can-i-get-a-fully-synced-database-to-help-kick-start-my-node), there's information on where to get and how to import an existing database.
+
+
+# FAQ
+
+### How to tell if my node is synced?
+You can check that looking at iota-pm GUI.
+Check if `Latest Mile Stone Index` and `Latest Solid Mile Stone Index` are equal:
+
+![synced_milestone](https://x-vps.com/static/images/synced_milestones.png)
+
+Another option is to run the following command on the server's command line:
+```sh
+curl -s http://localhost:14265   -X POST  -H 'X-IOTA-API-Version: 1' -H 'Content-Type: application/json'   -d '{"command": "getNodeInfo"}'| jq '.latestSolidSubtangleMilestoneIndex, .latestMilestoneIndex'
+```
+This will output 2 numbers which should be equal.
+
+### Why do I see the Latest milestone as 243000?
+This is expected behavior of you restarted IRI recently. 
+Depending on various factors, it might take up to 30 minutes for this number to clear and the mile stones start increasing.
+
+### How do I tell if I am syncing with my neighbors?
+You can use IOTA Peer Manager. Have a look at the neighbors boxes. They normally turn red after a while if there's no sync between you and their node.
+Here's an example of a healthy neighbor, you can see it is also sending new transactions (green line) and the value of New Transactions increases in time:
+
+![health_neighbor](https://x-vps.com/static/images/healthy_neighbor.png)
+
+
+### Where can I get a fully synced database to help kick start my node
+
+There's a public node that makes a copy of the database once every hour.
+
+https://iota.lukaseder.de/download.html
+
+Please consider donating them some iotas for the costs involved in making this possible.
+
+You can download the database using the following command:
+```sh
+cd /var/lib/iri/target
+curl --output db.tar.bz2 https://iota.lukaseder.de/downloads/db.tar.bz2
+```
+Unpack it:
+```sh
+tar jxvf db.tar.bz2
+```
+Stop iri if its running:
 ```sh
 systemctl stop iri
 ```
-Then, remove the existing database:
+Remove older database:
 ```sh
 rm -rf /var/lib/iri/target/mainnet*
 ```
-
-If you got an archived database e.g. `db.tar.gz`, move it to the `/var/lib/iri/target` path:
+Move new database to required location:
 ```sh
-mv db.tar.gz /var/lib/iri/target/
+mv db/ mainnetdb
 ```
-Then extract it:
+Delete the lock file:
 ```sh
-tar zxvf db.tar.gz
+rm -f mainnetdb/LOCK
 ```
-It depends who archived the database and how she/he kept the path structure. Please consult the provider of the database to understand where and how to extract it to its proper location.
+Start iri:
+```sh
+systemctl start iri
+```
 
-Once the database is there, you can startup iri again: `systemctl start iri`
 
 # Donations
 If you liked this tutorial, and would like to leave a donation you can use this IOTA address:

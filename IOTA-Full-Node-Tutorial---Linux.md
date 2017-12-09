@@ -108,6 +108,7 @@ apt-get install curl -y
 ```sh
 bash <(curl https://raw.githubusercontent.com/nuriel77/iri-playbook/master/fullnode_install.sh)
 ```
+If during the installation you are requested to reboot the node, just do so and re-run the command above once the node is back.
 
 That's it. You can proceed to the [Post Installation](#post-installation) for additional information on managing your node.
 

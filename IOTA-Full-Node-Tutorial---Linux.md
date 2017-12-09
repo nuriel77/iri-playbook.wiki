@@ -711,6 +711,30 @@ echo "vm.swappiness = 1" >>/etc/sysctl.conf
 sysctl -p
 ```
 
+### What are the revalidate and rescan options for
+
+Here's a brief explanation what each does, courtesy of Alon Elmaliah:
+
+> **Revalidate** "drops" the stored solid milestone "table". So all the milestones are revalidated once the node starts (checks signatures, balances etc). This is used it you take a DB from someone else, or have an issue with solid milestones acting out.
+
+> **Rescan** drops all the tables, except for the raw transaction trits, and re stores the transactions (refilling the metadata, address indexes etc) - this is used when a migration is needed when the DB schema changes mostly.
+
+
+
+It is possible to add these options to the IRI configuration file (or startup command).
+
+`--revlidate` or `--rescan`.
+
+If you have used this installation's tutorial / automation, you will find the configuration file:
+```sh
+Ubuntu: /etc/default/iri
+CentOS: /etc/sysconfig/iri
+```
+You will see the OPTIONS variable, so you can tweak it like so:
+```sh
+OPTIONS="--rescan"
+```
+and restart IRI to take effect: `systemctl restart iri`
 
 ### Where can I get a fully synced database to help kick start my node
 

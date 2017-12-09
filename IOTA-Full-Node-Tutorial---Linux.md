@@ -720,6 +720,12 @@ Delete the lock file:
 ```sh
 rm -f mainnetdb/LOCK
 ```
+
+Set correct ownership of database:
+```sh
+chown iri.iri mainnetdb -R
+```
+
 Start iri:
 ```sh
 systemctl start iri

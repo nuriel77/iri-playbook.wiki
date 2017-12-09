@@ -2,7 +2,7 @@
 
 # Welcome to the IOTA Full Node Installation wiki!
 
-For a quick default installation skip to: [Getting Started Quickly](#getting-started-quickly)
+For a "click-'n-go" installation skip to: [Getting Started Quickly](#getting-started-quickly)
 
 In this installation we:
 - Automate the installation

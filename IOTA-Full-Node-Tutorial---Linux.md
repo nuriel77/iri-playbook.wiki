@@ -660,6 +660,18 @@ Here's an example of a healthy neighbor, you can see it is also sending new tran
 ![health_neighbor](https://x-vps.com/static/images/healthy_neighbor.png)
 
 
+### How to get my node swap less?
+You can always completely turn off swap, which is not always the best solution. Using less swap (max 1GB) can be helpful at times to avoid some OOM killers (out-of-memory).
+
+As a simple solution you can change the "swappiness" of your linux system.
+I have a 8GB 4 core VPS, I lowered the swappiness down to 1. You can start with a value of 10, or 5.
+Run these two commands:
+```sh
+echo "vm.swappiness = 1" >>/etc/sysctl.conf
+sysctl -p
+```
+
+
 ### Where can I get a fully synced database to help kick start my node
 
 There's a public node that makes a copy of the database once every hour.

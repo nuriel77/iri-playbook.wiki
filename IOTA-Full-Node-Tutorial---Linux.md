@@ -667,6 +667,7 @@ Check the [FAQ](#where-can-i-get-a-fully-synced-database-to-help-kick-start-my-n
 * [Why do I see the Latest Milestone as 243000](#why-do-I-see-the-latest-milestone-as-243000)
 * [How do I tell if I am syncing with my neighbors](#how-do-i-tell-if-i-am-syncing-with-my-neighbors)
 * [How to get my node swap less](#how-to-get-my-node-swap-less)
+* [What are the revalidate and rescan options for](#what-are-the-revalidate-and-rescan-options-for)
 * [Where can I get a fully synced database to help kick start my node](#where-can-i-get-a-fully-synced-database-to-help-kick-start-my-node)
 
 ### How to tell if my node is synced

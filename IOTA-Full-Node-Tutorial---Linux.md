@@ -540,10 +540,13 @@ A default installation would have IRI API listening on TCP port 14265.
 
 In order to create the tunnel you need to run the commands below **from** your laptop/desktop and not on the server where IRI is running.
 
-#### Windows Desktop/Laptop
+
+**For Windows desktop/laptop**
+
 You can use Putty to create the tunnel/port forward - you can use [this example](http://realprogrammers.com/how_to/set_up_an_ssh_tunnel_with_putty.html) to get you going, just replace the MySQL 3306 port with that of IRI API.
 
-### Any type of bash command line (Mac/Linux/Windows bash)
+**For any type of bash command line (Mac/Linux/Windows bash)**
+
 Here is the tunnel we'd have to create (run this on our laptop/desktop)
 ```sh
 ssh -p <ssh port> -N -L <iota-pm-port>:localhost:<iota-pm-port> <user-name>@<server-ip>

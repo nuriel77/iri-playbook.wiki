@@ -666,6 +666,7 @@ Check the [FAQ](#where-can-i-get-a-fully-synced-database-to-help-kick-start-my-n
 * [How to tell if my node is synced](#how-to-tell-if-my-node-is-synced)
 * [Why do I see the Latest Milestone as 243000](#why-do-I-see-the-latest-milestone-as-243000)
 * [How do I tell if I am syncing with my neighbors](#how-do-i-tell-if-i-am-syncing-with-my-neighbors)
+* [Why is latestSolidSubtangleMilestoneIndex always behind latestMilestoneIndex](#why-is-latestsolidsubtanglemilestoneindex-always-behind-latestmilestoneindex)
 * [How to get my node swap less](#how-to-get-my-node-swap-less)
 * [What are the revalidate and rescan options for](#what-are-the-revalidate-and-rescan-options-for)
 * [Where can I get a fully synced database to help kick start my node](#where-can-i-get-a-fully-synced-database-to-help-kick-start-my-node)
@@ -699,6 +700,18 @@ You can use IOTA Peer Manager. Have a look at the neighbors boxes. They normally
 Here's an example of a healthy neighbor, you can see it is also sending new transactions (green line) and the value of New Transactions increases in time:
 
 ![health_neighbor](https://x-vps.com/static/images/healthy_neighbor.png)
+
+### Why is latestSolidSubtangleMilestoneIndex always behind latestMilestoneIndex
+This is probably the most frequent question being asked :)
+
+At time of writing, and to the best of my knowledge, there is not one definitive answer. There are probably various factors that might keep the Solid milestone from ever reaching the latest one and thus remaining not fully synced.
+
+I have noticed that this problem exacerbates when the database is relatively large (5GB+). This is mostly never a problem right after a snapshot, when things run much smoother. This might also be related to ongoing "bad" spam attacks directed against the network.
+
+What helped my node to sync was: 
+* [Lowering "swappiness" of my node](#how-to-get-my-node-swap-less)
+* [Importing a fully synced database](#where-can-i-get-a-fully-synced-database-to-help-kick-start-my-node)
+* Finding "healthier" neighbors. This one is actually often hard to ascertain -- who is "healthy", probably other fully synced nodes.
 
 
 ### How to get my node swap less
@@ -737,7 +750,6 @@ OPTIONS="--rescan"
 ```
 and restart IRI to take effect: `systemctl restart iri`
 
-### Why is the 
 
 ### Where can I get a fully synced database to help kick start my node
 
@@ -783,6 +795,9 @@ Start iri:
 systemctl start iri
 ```
 
+**Note**: there was some debate on the slack channel whether after having imported a foreign database if it is required to run IRI with the `--revalidate` or `--rescan` flags. Some said they got fully synced without any of these.
+
+To shed some light on what these options actually do, you can read about it [here](#what-are-the-revalidate-and-rescan-options-for)
 
 # Donations
 If you liked this tutorial, and would like to leave a donation you can use this IOTA address:

@@ -11,8 +11,7 @@ In this installation we:
 - Password protect IOTA Peer Manager
 
 Work in progress:
-- Add some FAQ
-- Offer option to serve IRI API though the web server
+- Auto-configure memory limits according to system's RAM
 - Add some handy utility scripts
 
 

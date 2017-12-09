@@ -26,4 +26,5 @@
  * [Files and Locations](#files-and-locations)
  * [Upgrade IRI](#upgrade-iri)
  * [Replace Database](#replace-database)
+ * [FAQ](#faq)
  * [Donations](#donations)

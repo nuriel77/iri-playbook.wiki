@@ -440,7 +440,9 @@ You should be able to point your browser to this address, e.g. `http://your-IP:8
 
 ## Adding or Removing Neighbors
 In order to add neighbors you can use the iota Peer Manager.
-It adds the neighbor "on the fly", but you will also have to add the neighbor to the configuration file of IRI. The reason is that after a restart of IRI, any neighbors added with the peer manager will be gone.
+It adds the neighbor "on the fly", but you will also have to add the neighbor to the configuration file of IRI. 
+
+The reason to add it to the configuration file is that after a restart of IRI, any neighbors added with the peer manager will be gone.
 
 In CentOS you can add neighbors to the file:
 ```sh
@@ -450,7 +452,7 @@ In Ubuntu:
 ```sh
 /etc/default/iri
 ```
-Edit the `IRI_NEIGHBORS=""` value as shown in the comment above.
+Edit the `IRI_NEIGHBORS=""` value as shown in the comment in the file.
 
 
 # Full Node Remote Access

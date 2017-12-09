@@ -658,6 +658,7 @@ This will output 2 numbers which should be equal.
 
 Note: that command will fail if you don't have `jq` installed.
 You can install `jq` with `apt-get install jq` on Ubuntu or `yum install jq` on CentOS.
+
 Alternatively, use python:
 ```sh
 curl -s http://localhost:14265   -X POST  -H 'X-IOTA-API-Version: 1' -H 'Content-Type: application/json'   -d '{"command": "getNodeInfo"}'|python -m json.tool|egrep "latestSolidSubtangleMilestoneIndex|latestMilestoneIndex"

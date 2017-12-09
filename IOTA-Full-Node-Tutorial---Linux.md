@@ -656,6 +656,13 @@ curl -s http://localhost:14265   -X POST  -H 'X-IOTA-API-Version: 1' -H 'Content
 ```
 This will output 2 numbers which should be equal.
 
+Note: that command will fail if you don't have `jq` installed.
+You can install `jq` with `apt-get install jq` on Ubuntu or `yum install jq` on CentOS.
+Alternatively, use python:
+```sh
+curl -s http://localhost:14265   -X POST  -H 'X-IOTA-API-Version: 1' -H 'Content-Type: application/json'   -d '{"command": "getNodeInfo"}'|python -m json.tool|egrep "latestSolidSubtangleMilestoneIndex|latestMilestoneIndex"
+```
+
 ### Why do I see the Latest Milestone as 243000
 This is expected behavior of you restarted IRI recently. 
 Depending on various factors, it might take up to 30 minutes for this number to clear and the mile stones start increasing.

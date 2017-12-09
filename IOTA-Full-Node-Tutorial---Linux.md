@@ -725,6 +725,17 @@ echo "vm.swappiness = 1" >>/etc/sysctl.conf
 sysctl -p
 ```
 
+You might need to restart IRI in order for it to adapt to the new setting. Try to monitor the memory usage, swap in particular, e.g.:
+
+```sh
+# free -m
+              total        used        free      shared  buff/cache   available
+Mem:           7822        3331         692         117        3798        4030
+Swap:          3815           1        3814
+```
+You'll see that in this example nothing is being used. If a large "used" value appears for Swap, it might be a good idea to lower the value and restart IRI.
+
+
 ### What are the revalidate and rescan options for
 
 Here's a brief explanation what each does, courtesy of Alon Elmaliah:

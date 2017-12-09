@@ -670,6 +670,7 @@ Check the [FAQ](#where-can-i-get-a-fully-synced-database-to-help-kick-start-my-n
 * [How to get my node swap less](#how-to-get-my-node-swap-less)
 * [What are the revalidate and rescan options for](#what-are-the-revalidate-and-rescan-options-for)
 * [Where can I get a fully synced database to help kick start my node](#where-can-i-get-a-fully-synced-database-to-help-kick-start-my-node)
+* [I try to connect the light wallet to my node but get connection refused](#i-try-to-connect-the-light-wallet-to-my-node-but-get-connection-refused)
 
 ### How to tell if my node is synced
 You can check that looking at iota-pm GUI.
@@ -809,6 +810,14 @@ systemctl start iri
 **Note**: there was some debate on the slack channel whether after having imported a foreign database if it is required to run IRI with the `--revalidate` or `--rescan` flags. Some said they got fully synced without any of these.
 
 To shed some light on what these options actually do, you can read about it [here](#what-are-the-revalidate-and-rescan-options-for)
+
+### I try to connect the light wallet to my node but get connection refused
+There are commonly two reasons for this to happen:
+
+If your full node is on a different machine from where the light wallet is running from, there might be a firewall between, or, your full node is not configured to accept external connections.
+
+See [Full Node Remote Access](#full-node-remote-access)
+
 
 # Donations
 If you liked this tutorial, and would like to leave a donation you can use this IOTA address:

@@ -106,7 +106,7 @@ apt-get install curl -y
 
 ### Now Run Me!
 ```sh
-curl https://x-vps.com/fullnode_install.sh | bash
+curl https://raw.githubusercontent.com/nuriel77/iri-playbook/master/fullnode_install.sh | bash
 ```
 
 That's it. You can proceed to the [Post Installation](#post-installation) for additional information on managing your node.

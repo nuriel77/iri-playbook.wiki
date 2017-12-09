@@ -3,12 +3,14 @@
 # Welcome to the IOTA Full Node Installation wiki!
 
 In this installation we:
-- Automate the majority of the installation
+- Automate the installation
 - Take care of firewalls
 - Explain how to connect a wallet to your full node
 - Install IOTA Peer Manager
 - Make IOTA Peer Manager accessible via the browser
 - Password protect IOTA Peer Manager
+
+For a quick default installation skip now to: [Getting Started Quickly](#getting-started-quickly)
 
 Work in progress:
 - Auto-configure memory limits according to system's RAM
@@ -86,8 +88,29 @@ Good luck!
 
 
 # Getting Started Quickly
-You can skip most of the information in this tutorial should you wish to do so.
-Skip ahead to the [Installation](#installation) chapter, or if you already have Ansible installed, skip to [Running the Playbook](#running-the-playbook).
+You can skip most of the information in this tutorial should you wish to do so and go straight ahead to install the full node.
+
+There are just two little things you need to first:
+
+Once you are logged in to your server, make sure you are root (run `whoami`).
+If that is not the case run `sudo su -` to become root and enter the password if you are required to do so.
+
+For **CentOS** there's one tiny thing you need to install before you can proceed:
+```sh
+yum install curl -y
+```
+If you are missing this utility on Ubuntu you can install it:
+```sh
+apt-get install curl -y
+```
+
+### Run me!
+```sh
+curl https://x-vps.com/fullnode_install.sh | bash
+```
+
+That's it. You can proceed to the [Post Installation](#post-installation) for additional information on managing your node.
+
 
 
 # Overview

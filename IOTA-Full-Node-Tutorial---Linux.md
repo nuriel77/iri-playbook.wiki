@@ -637,7 +637,13 @@ Check the [FAQ](#where-can-i-get-a-fully-synced-database-to-help-kick-start-my-n
 
 # FAQ
 
-### How to tell if my node is synced?
+* [How to tell if my node is synced](#how-to-tell-if-my-node-is-synced)
+* [Why do I see the Latest Milestone as 243000](#why-do-I-see-the-latest-milestone-as-243000)
+* [How do I tell if I am syncing with my neighbors](#how-do-i-tell-if-i-am-syncing-with-my-neighbors)
+* [How to get my node swap less](#how-to-get-my-node-swap-less)
+* [Where can I get a fully synced database to help kick start my node](#where-can-i-get-a-fully-synced-database-to-help-kick-start-my-node)
+
+### How to tell if my node is synced
 You can check that looking at iota-pm GUI.
 Check if `Latest Mile Stone Index` and `Latest Solid Mile Stone Index` are equal:
 
@@ -649,18 +655,18 @@ curl -s http://localhost:14265   -X POST  -H 'X-IOTA-API-Version: 1' -H 'Content
 ```
 This will output 2 numbers which should be equal.
 
-### Why do I see the Latest milestone as 243000?
+### Why do I see the Latest Milestone as 243000
 This is expected behavior of you restarted IRI recently. 
 Depending on various factors, it might take up to 30 minutes for this number to clear and the mile stones start increasing.
 
-### How do I tell if I am syncing with my neighbors?
+### How do I tell if I am syncing with my neighbors
 You can use IOTA Peer Manager. Have a look at the neighbors boxes. They normally turn red after a while if there's no sync between you and their node.
 Here's an example of a healthy neighbor, you can see it is also sending new transactions (green line) and the value of New Transactions increases in time:
 
 ![health_neighbor](https://x-vps.com/static/images/healthy_neighbor.png)
 
 
-### How to get my node swap less?
+### How to get my node swap less
 You can always completely turn off swap, which is not always the best solution. Using less swap (max 1GB) can be helpful at times to avoid some OOM killers (out-of-memory).
 
 As a simple solution you can change the "swappiness" of your linux system.

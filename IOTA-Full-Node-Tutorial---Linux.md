@@ -13,6 +13,8 @@ In this installation we:
 Work in progress:
 - Auto-configure memory limits according to system's RAM
 - Add some handy utility scripts
+- Add periodic task (cronjob) to notify/email about full sync or out-of-sync
+
 
 
 ***

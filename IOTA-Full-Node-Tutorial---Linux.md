@@ -95,7 +95,7 @@ There are just two little things you need to do first:
 Once you are logged in to your server, make sure you are root (run `whoami`).
 If that is not the case run `sudo su -` to become root and enter the password if you are required to do so.
 
-For **CentOS** there's one tiny thing you need to install before you can proceed:
+For **CentOS** you might need to install 'curl' before you can proceed:
 ```sh
 yum install curl -y
 ```

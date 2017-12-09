@@ -2,6 +2,8 @@
 
 # Welcome to the IOTA Full Node Installation wiki!
 
+For a quick default installation skip to: [Getting Started Quickly](#getting-started-quickly)
+
 In this installation we:
 - Automate the installation
 - Take care of firewalls
@@ -9,8 +11,6 @@ In this installation we:
 - Install IOTA Peer Manager
 - Make IOTA Peer Manager accessible via the browser
 - Password protect IOTA Peer Manager
-
-For a quick default installation skip now to: [Getting Started Quickly](#getting-started-quickly)
 
 Work in progress:
 - Auto-configure memory limits according to system's RAM
@@ -99,12 +99,12 @@ For **CentOS** there's one tiny thing you need to install before you can proceed
 ```sh
 yum install curl -y
 ```
-If you are missing this utility on Ubuntu you can install it:
+If you are missing this utility on **Ubuntu** you can install it:
 ```sh
 apt-get install curl -y
 ```
 
-### Run me!
+### Now Run Me!
 ```sh
 curl https://x-vps.com/fullnode_install.sh | bash
 ```

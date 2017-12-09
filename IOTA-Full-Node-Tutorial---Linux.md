@@ -728,7 +728,7 @@ sysctl -p
 You might need to restart IRI in order for it to adapt to the new setting. Try to monitor the memory usage, swap in particular, e.g.:
 
 ```sh
-# free -m
+free -m
               total        used        free      shared  buff/cache   available
 Mem:           7822        3331         692         117        3798        4030
 Swap:          3815           1        3814

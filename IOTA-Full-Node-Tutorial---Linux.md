@@ -43,7 +43,7 @@ Work in progress:
      * [Checking IRI Full Node Status](#checking-iri-full-node-status)
      * [Connecting to IOTA Peer Manager](#connecting-to-iota-peer-manager)
      * [Adding or Removing Neighbors](#adding-or-removing-neighbors)
-     * [Install IOTA Python libs](#add-iota-python-libs)
+     * [Install IOTA Python libs](#install-iota-python-libs)
  * [Full Node Remote Access](#full-node-remote-access)
      * [Tunneling IRI API for Wallet Connection](#tunneling-iri-api-for-wallet-connection)
      * [Peer Manager Behind WebServer with Password](#peer-manager-behind-webserver-with-password)

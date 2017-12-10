@@ -516,11 +516,23 @@ On **Ubuntu**:
 ```sh
 apt-get install python-pip -y && pip install --upgrade pip && pip install pyota
 ```
-
-You can test with the script that shipped with this installation:
+You can test with the script that shipped with this installation (to reattach pending transactions):
 ```sh
 reattach -h
 ```
+
+On **CentOS** this is a little more complicated, and better install pyota in a "virtualenv":
+```sh
+cd ~
+yum install python-pip gcc python-devel -y
+virtualenv venv
+source ~/venv/bin/activate
+pip install pip --upgrade
+pip install pyota
+```
+Now you can test by running the reattach script as shown above. Note that if you log in back to your node you will have to run the `source ~/venv/bin/activate` to switch to the new python virtual environment.
+
+
 
 # Full Node Remote Access
 

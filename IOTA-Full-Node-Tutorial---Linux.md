@@ -225,7 +225,7 @@ In addition, it configures firewalls and places some handy files for us to contr
 
 To install Ansible on **Ubuntu** I refer to the [official documentation](http://docs.ansible.com/ansible/latest/intro_installation.html#latest-releases-via-apt-ubuntu):
 ```sh
-apt-get update -y & \
+apt-get update -y && \
   apt-get install software-properties-common -y && \
   apt-add-repository ppa:ansible/ansible -y && \
   apt-get install ansible git -y

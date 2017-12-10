@@ -328,6 +328,7 @@ See examples in the chapters below:
 * [Checking IRI Full Node Status](#checking-iri-full-node-status)
 * [Connecting to IOTA Peer Manager](#connecting-to-iota-peer-manager)
 * [Adding or Removing Neighbors](#adding-or-removing-neighbors)
+* [Install IOTA Python libs](#install-iota-python-libs)
 
 
 ## Controlling IRI
@@ -510,7 +511,7 @@ Edit the `IRI_NEIGHBORS=""` value as shown in the comment in the file.
 
 
 ## Install IOTA Python libs
-You can install the official iota.libs.py.
+You can install the official iota.libs.py to use for various python scripting with IOTA and the iota-cli.
 
 On **Ubuntu**:
 ```sh

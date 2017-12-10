@@ -681,7 +681,7 @@ Check if `Latest Mile Stone Index` and `Latest Solid Mile Stone Index` are equal
 
 ![synced_milestone](https://x-vps.com/static/images/synced_milestones.png)
 
-Another option is to run the following command on the server's command line:
+Another option is to run the following command on the server's command line (make sure the port matches your IRI API port):
 ```sh
 curl -s http://localhost:14265   -X POST  -H 'X-IOTA-API-Version: 1' -H 'Content-Type: application/json'   -d '{"command": "getNodeInfo"}'| jq '.latestSolidSubtangleMilestoneIndex, .latestMilestoneIndex'
 ```

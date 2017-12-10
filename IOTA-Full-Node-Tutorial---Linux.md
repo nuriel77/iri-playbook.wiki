@@ -31,7 +31,7 @@ Work in progress:
      * [System User](#system-user)
  * [Installation](#installation)
      * [Update System Packages](#update-system-packages)
-     * [Installing Ansible](#installaing-ansible)
+     * [Installing Ansible](#installing-ansible)
      * [Cloning the Repository](#cloning-the-repository)
      * [Configuring Values](#configuring-values)
          * [Set IOTA PM Access Password](#set-iota-pm-access-password)
@@ -164,7 +164,7 @@ To prepare for running the automated "playbook" from this repository you require
 First, it is always a good practice to check for updates on the server.
 
 * [Update System Packages](#update-system-packages)
-* [Installing Ansible](#installaing-ansible)
+* [Installing Ansible](#installing-ansible)
 * [Cloning the Repository](#cloning-the-repository)
 * [Configuring Values](#configuring-values)
     * [Set IOTA PM Access Password](#set-iota-pm-access-password)

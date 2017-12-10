@@ -463,8 +463,33 @@ You should be able to point your browser to this address, e.g. `http://your-IP:8
 
 
 ## Adding or Removing Neighbors
-In order to add neighbors you can use the iota Peer Manager.
-It adds the neighbor "on the fly", but you will also have to add the neighbor to the configuration file of IRI. 
+In order to add neighbors you can either use the iota Peer Manager or do that on the command-line.
+
+To use the command line you can use a script that was shipped with this installation, e.g:
+```sh
+nbctl -a -n udp://1.2.3.4:12345 -n tcp://4.3.2.1:4321
+```
+The script will default to connect to IRI API on `http://localhost:14265`. 
+
+If you need to connect to a different endpoint you can provide it via `-i http://my-node-address:port`.
+
+If you don't have this helper script you will need to run a `curl` command, e.g to add:
+```sh
+curl -H 'X-IOTA-API-VERSION: 1.4' -d '{"command":"addNeighbors", "uris":[
+  "udp://neighbor-ip:port", "udp://neighbor-ip:port"
+]}' http://localhost:14265
+```
+to remove:
+```sh
+curl -H 'X-IOTA-API-VERSION: 1.4' -d '{"command":"removeNeighbors", "uris":[
+  "udp://neighbor-ip:port", "udp://neighbor-ip:port"
+]}' http://localhost:14265
+```
+
+
+
+**Note**:
+Adding or remove neighbors is done "on the fly", so you will also have to add (or remove) the neighbor(s) in the configuration file of IRI.
 
 The reason to add it to the configuration file is that after a restart of IRI, any neighbors added with the peer manager will be gone.
 

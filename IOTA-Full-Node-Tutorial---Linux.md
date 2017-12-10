@@ -43,6 +43,7 @@ Work in progress:
      * [Checking IRI Full Node Status](#checking-iri-full-node-status)
      * [Connecting to IOTA Peer Manager](#connecting-to-iota-peer-manager)
      * [Adding or Removing Neighbors](#adding-or-removing-neighbors)
+     * [Install IOTA Python libs](#add-iota-python-libs)
  * [Full Node Remote Access](#full-node-remote-access)
      * [Tunneling IRI API for Wallet Connection](#tunneling-iri-api-for-wallet-connection)
      * [Peer Manager Behind WebServer with Password](#peer-manager-behind-webserver-with-password)
@@ -507,6 +508,19 @@ In Ubuntu:
 ```
 Edit the `IRI_NEIGHBORS=""` value as shown in the comment in the file.
 
+
+## Install IOTA Python libs
+You can install the official iota.libs.py.
+
+On **Ubuntu**:
+```sh
+apt-get install python-pip -y && pip install --upgrade pip && pip install pyota
+```
+
+You can test with the script that shipped with this installation:
+```sh
+reattach -h
+```
 
 # Full Node Remote Access
 

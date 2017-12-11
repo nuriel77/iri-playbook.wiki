@@ -834,11 +834,11 @@ Please consider donating them some iotas for the costs involved in making this p
 You can download the database using the following command:
 ```sh
 cd /var/lib/iri/target
-curl --output db.tar.bz2 https://iota.lukaseder.de/downloads/db.tar.bz2
+curl --output db.tar.gz https://iota.lukaseder.de/downloads/db.tar.gz
 ```
 Unpack it:
 ```sh
-tar jxvf db.tar.bz2
+tar jxvf db.tar.gz
 ```
 Stop iri if its running:
 ```sh

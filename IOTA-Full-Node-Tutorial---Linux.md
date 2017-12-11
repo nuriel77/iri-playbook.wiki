@@ -7,6 +7,7 @@ For a "click-'n-go" installation skip to: [Getting Started Quickly](#getting-sta
 In this installation we:
 - Automate the installation
 - Take care of firewalls
+- Automatically configure the java memory limit based on your system's RAM
 - Explain how to connect a wallet to your full node
 - Install IOTA Peer Manager
 - Make IOTA Peer Manager accessible via the browser

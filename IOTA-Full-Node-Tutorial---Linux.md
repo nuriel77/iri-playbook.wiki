@@ -447,7 +447,7 @@ This is expected, and after a while (10-15 minutes) your node should start synci
 ### Update
 For IOTA Peer Manager, this installation has already configured it to be accessible via a webserver. See [Peer Manager Behind WebServer with Password](#peer-manager-behind-webserver-with-password)
 
-The following section is therefore optional.
+The following section is therefore **optional** and generally discouraged.
 
 As you've seen above, iota-pm listens on the local interface by default.
 We can change this, and let it listen on the external IP so that we can connect our browser to it.

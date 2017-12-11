@@ -444,34 +444,7 @@ This is expected, and after a while (10-15 minutes) your node should start synci
 
 ## Connecting to IOTA Peer Manager
 
-### Update
 For IOTA Peer Manager, this installation has already configured it to be accessible via a webserver. See [Peer Manager Behind WebServer with Password](#peer-manager-behind-webserver-with-password)
-
-The following section is therefore **optional** and generally discouraged.
-
-As you've seen above, iota-pm listens on the local interface by default.
-We can change this, and let it listen on the external IP so that we can connect our browser to it.
-
-Get your external IP address (see above: `ip a`)
-On CentOS, edit the file `/etc/sysconfig/iota-pm` (using nano or vi).
-On Ubuntu the file is here: `/etc/default/iota-pm`
-Change the line:
-```sh
-BIND="127.0.0.1:8011"
-```
-to:
-```sh
-BIND="your-external-IP-address:8011"
-```
-and restart iota-pm:
-```sh
-systemctl restart iota-pm
-```
-Now, if you issue a `lsof -Pni|grep iotapm`, you should see it is listening on the external IP.
-
-You should be able to point your browser to this address, e.g. `http://your-IP:8011`.
-
-**NOTE** Do not leave iota-pm on when you are finished using it. This installation does not configure any security or authentication. Anyone can gain access to your iota-pm and mess up with your node.
 
 
 ## Adding or Removing Neighbors

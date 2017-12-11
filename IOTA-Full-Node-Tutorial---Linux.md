@@ -729,7 +729,12 @@ curl -s http://localhost:14265   -X POST  -H 'X-IOTA-API-Version: 1' -H 'Content
 This will output 2 numbers which should be equal.
 
 Note: that command will fail if you don't have `jq` installed.
-You can install `jq` with `apt-get install jq` on Ubuntu or `yum install jq` on CentOS.
+
+You can install `jq`:
+
+**Ubuntu**: `apt-get install jq -y`
+
+**Centos**: `yum install jq -y`
 
 Alternatively, use python:
 ```sh

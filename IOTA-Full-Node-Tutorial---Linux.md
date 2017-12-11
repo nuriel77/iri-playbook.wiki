@@ -383,9 +383,13 @@ IRI uses 3 ports by default:
 2. TCP neighbor peering port
 3. TCP API port (this is where a light wallet would connect to or iota peer manageR)
 
-You can check if IRI and iota-pm are "listening" on the ports, see the output you should expect:
+You can check if IRI and iota-pm are "listening" on the ports if you run: 
+
+`lsof -Pni|egrep "iri|iotapm"`.
+
+Here is the output you should expect:
 ```sh
-lsof -Pni|egrep "iri|iotapm"
+# lsof -Pni|egrep "iri|iotapm"
 java     2297    iri   19u  IPv6  20331      0t0  UDP *:14600
 java     2297    iri   21u  IPv6  20334      0t0  TCP *:14600 (LISTEN)
 java     2297    iri   32u  IPv6  20345      0t0  TCP 127.0.0.1:14265 (LISTEN)

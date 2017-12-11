@@ -540,7 +540,7 @@ OPTIONS="--remote"
 Then restart iri: `systemctl restart iri`
 After IRI initializes, you will see (by issuing `lsof -Pni|grep java`) that the API port is listening on your external IP.
 
-**NOTE**: By default, the playbook is set to _not_ allow external communication to this port for security reasons. Should you want to allow this, you need to allow the port in the firewall.
+**NOTE**: By default, this installation is set to _not_ allow external communication to this port for security reasons. Should you want to allow this, you need to allow the port in the firewall.
 
 In **CentOS**:
 ```sh

@@ -15,6 +15,7 @@ In this installation we:
 
 Work in progress:
 - Add some handy utility scripts
+- Add prometheus+grafana monitoring
 - Add periodic task (cronjob) to notify/email about full sync or out-of-sync
 
 

@@ -838,7 +838,7 @@ curl --output db.tar.gz https://iota.lukaseder.de/downloads/db.tar.gz
 ```
 Unpack it:
 ```sh
-tar jxvf db.tar.gz
+tar zxvf db.tar.gz
 ```
 Stop iri if its running:
 ```sh

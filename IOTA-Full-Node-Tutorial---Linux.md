@@ -523,7 +523,12 @@ By default, IRI's API port will listen on the local interface (127.0.0.1). This 
 
 
 By using the `--remote` option, you cause IRI to listen on the external IP.
-For example on CentOS edit `/etc/sysconfig/iri`, in Ubuntu `/etc/default/iri`.
+
+For example:
+
+ - on **CentOS** edit `/etc/sysconfig/iri`
+ - on **Ubuntu** `/etc/default/iri`
+
 Find the line:
 ```sh
 OPTIONS=""

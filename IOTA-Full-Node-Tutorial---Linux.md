@@ -713,6 +713,7 @@ journalctl -n 50 -f -u iota-pm
 ```
 Click 'Ctrl-C' to stop following and return to the prompt.
 
+Alternatively, omit the `-f` and use `--no-pager` to view the logs.
 
 ## Replace Database
 At any time you can remove the existing database and start sync all over again. This is required if you know your database is corrupt (don't assume, use the community's help to verify such suspicion) or if you want your node to sync more quickly.

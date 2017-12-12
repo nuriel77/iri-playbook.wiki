@@ -19,6 +19,8 @@ ansible-playbook -i inventory -v site.yml
 
 
 # Add Monitoring and Graphs
+These are based on Chris Holliday's project: https://github.com/crholliday/iota-prom-exporter
+
 If you installed your node before the new monitoring and graphs were installed, you can add those:
 
 ```sh

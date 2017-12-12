@@ -18,6 +18,7 @@ Work in progress:
 - Add some handy utility scripts
 - Add periodic task (cronjob) to notify/email about full sync or out-of-sync
 - Add snapshots from graphs/peer manager etc.
+- Instead of compiling IRI, download the jar to expedite the installation a bit
 - Make it possible to install graphs for those who already did this installation. At the moment nodejs version will conflict. Working on it. 
 
 ***

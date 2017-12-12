@@ -98,23 +98,37 @@ There are just two little things you need to do first:
 Once you are logged in to your server, make sure you are root (run `whoami`).
 If that is not the case run `sudo su -` to become root and enter the password if you are required to do so.
 
-For **CentOS** you might need to install 'curl' before you can proceed:
+For **CentOS** you might need to install 'curl' and 'screen' before you can proceed:
 ```sh
-yum install curl -y
+yum install curl screen -y
 ```
-If you are missing this utility on **Ubuntu** you can install it:
+If you are missing these utilities on **Ubuntu** you can install them:
 ```sh
-apt-get install curl -y
+apt-get install curl screen -y
 ```
 **Important**: your server's installation of Ubuntu or CentOS must be a "clean" one -- no pre-installed cpanel, whcms, plesk and so on.
 
-### Now Run Me!
+### Run the Installer!
+First, let's ensure the installation is running within a "screen" session:
+```sh
+screen -S iota
+```
+
+Now we can run the installer:
 ```sh
 bash <(curl https://raw.githubusercontent.com/nuriel77/iri-playbook/master/fullnode_install.sh)
 ```
 If during the installation you are requested to reboot the node, just do so and re-run the command above once the node is back.
 
 That's it. You can proceed to the [Post Installation](#post-installation) for additional information on managing your node.
+
+If you lost connection to your server during the installation, don't worry. It is running in the background because we are running it inside a "screen" session.
+
+You can always "reattach" back that session when you re-connect to your server:
+```sh
+screen -r -d iota
+```
+
 
 #### Accessing Peer Manager
 You can access the peer manager using the user 'iotapm' and the password you've configured during installation:

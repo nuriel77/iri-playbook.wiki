@@ -12,12 +12,12 @@ In this installation we:
 - Install IOTA Peer Manager
 - Make IOTA Peer Manager accessible via the browser
 - Password protect IOTA Peer Manager
+- **NEW**: Install monitoring graphs (big thanks to Chris Holliday's IOTA exporter: https://github.com/crholliday/iota-prom-exporter)
 
 Work in progress:
 - Add some handy utility scripts
-- Add prometheus+grafana monitoring
 - Add periodic task (cronjob) to notify/email about full sync or out-of-sync
-
+- Add snapshots from graphs/peer manager etc.
 
 
 ***
@@ -115,6 +115,20 @@ bash <(curl https://raw.githubusercontent.com/nuriel77/iri-playbook/master/fulln
 If during the installation you are requested to reboot the node, just do so and re-run the command above once the node is back.
 
 That's it. You can proceed to the [Post Installation](#post-installation) for additional information on managing your node.
+
+#### Accessing Peer Manager
+You can access the peer manager using the user 'iotapm' and the password you've configured during installation:
+```sh
+http://your-ip:8811
+```
+
+#### Accessing Monitoring Graphs
+You can access the Grafana IOTA graphs using 'iotapm' and the password you've configured during the installaton 
+
+Big thanks to Chris Holliday's amazing tool for node monitoring: https://github.com/crholliday/iota-prom-exporter
+```sh
+http://your-ip:5555
+```
 
 
 

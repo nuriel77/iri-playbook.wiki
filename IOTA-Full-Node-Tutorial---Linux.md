@@ -57,6 +57,7 @@ Work in progress:
      * [Check Logs](#check-logs)
      * [Replace Database](#replace-database)
  * [FAQ](#faq)
+ * [Commands Glossary](#commands-glossary)
  * [Donations](#donations)
 
 
@@ -864,6 +865,48 @@ If your full node is on a different machine from where the light wallet is runni
 
 See [Full Node Remote Access](#full-node-remote-access)
 
+# Commands Glossary
+This is a collection of most command commands to come in handy.
+
+Check IRI's node status:
+```sh
+curl -s http://localhost:14265 -X POST -H 'X-IOTA-API-Version: someval' -H 'Content-Type: application/json' -d '{"command": "getNodeInfo"}' | jq
+```
+Same as above but extract the milestones:
+```sh
+curl -s http://localhost:14265   -X POST  -H 'X-IOTA-API-Version: 1' -H 'Content-Type: application/json'   -d '{"command": "getNodeInfo"}'|python -m json.tool|egrep "latestSolidSubtangleMilestoneIndex|latestMilestoneIndex"
+```
+This is the nbctl script that shipped with this installation (use it with -h to get help):
+
+Add neighbors:
+```sh
+nbctl -a -n udp://1.2.3.4:12345 -n tcp://4.3.2.1:4321
+```
+
+Remove neighbors:
+```sh
+nbctl -r -n udp://1.2.3.4:12345 -n tcp://4.3.2.1:4321
+```
+
+Check iri and iota-pm ports listening:
+```sh
+lsof -Pni|egrep "iri|iotapm
+```
+Check all ports on the node:
+```sh
+lsof -Pni
+```
+
+Following example is for opening a port in the firewall:
+
+In **CentOS**:
+```sh
+firewall-cmd --add-port=14265/tcp --zone=public --permanent && firewall-cmd --reload
+```
+In **Ubuntu**:
+```sh
+ufw allow 14265/tcp
+```
 
 # Donations
 If you liked this tutorial, and would like to leave a donation you can use this IOTA address:

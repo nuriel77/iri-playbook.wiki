@@ -8,7 +8,7 @@
      * [System User](#system-user)
  * [Installation](#installation)
      * [Update System Packages](#update-system-packages)
-     * [Installing Ansible](#installaing-ansible)
+     * [Installing Ansible](#installing-ansible)
      * [Cloning the Repository](#cloning-the-repository)
      * [Configuring Values](#configuring-values)
      * [Running the Playbook](#running-the-playbook)

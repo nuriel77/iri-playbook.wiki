@@ -18,7 +18,7 @@ Work in progress:
 - Integrate alerting/notifications when node is not healthy
 - Instead of compiling IRI, download the jar to expedite the installation a bit
 - Security hardening steps
-- Make it possible to install graphs for those who already did this installation. At the moment nodejs version will conflict. (Working on it). 
+- Make it possible to install graphs for those who already did this installation. At the moment nodejs version will conflict.
 
 ***
 

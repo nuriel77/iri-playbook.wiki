@@ -8,11 +8,11 @@ First check if there are updates:
 ```sh
 cd /opt/iri-playbook/ && git pull 
 ```
-There are no updates if the output shows:
+If the output shows this, there are no updates:
 ```sh
 Already up-to-date.
 ```
-If there where updates pulled, run:
+If updates where pulled, run:
 ```sh
 ansible-playbook -i inventory -v site.yml
 ```

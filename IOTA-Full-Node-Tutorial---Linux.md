@@ -109,7 +109,7 @@ apt-get install curl screen -y
 **Important**: your server's installation of Ubuntu or CentOS must be a "clean" one -- no pre-installed cpanel, whcms, plesk and so on.
 
 ### Run the Installer!
-First, let's ensure the installation is running within a "screen" session:
+First, let's ensure the installation is running within a "screen" session. This ensures that the installer stays runs in the background if the connection to the server breaks:
 ```sh
 screen -S iota
 ```

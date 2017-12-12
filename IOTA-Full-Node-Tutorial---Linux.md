@@ -821,7 +821,7 @@ Here's a brief explanation what each does, courtesy of Alon Elmaliah:
 
 It is possible to add these options to the IRI configuration file (or startup command).
 
-`--revlidate` or `--rescan`.
+`--revalidate` or `--rescan`.
 
 If you have used this installation's tutorial / automation, you will find the configuration file:
 ```sh

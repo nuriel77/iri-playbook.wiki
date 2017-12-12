@@ -57,7 +57,7 @@ Work in progress:
      * [Check Logs](#check-logs)
      * [Replace Database](#replace-database)
  * [FAQ](#faq)
- * [Commands Glossary](#commands-glossary)
+ * [Command Glossary](#command-glossary)
  * [Donations](#donations)
 
 
@@ -865,7 +865,7 @@ If your full node is on a different machine from where the light wallet is runni
 
 See [Full Node Remote Access](#full-node-remote-access)
 
-# Commands Glossary
+# Command Glossary
 This is a collection of most command commands to come in handy.
 
 #### Check IRI's node status:

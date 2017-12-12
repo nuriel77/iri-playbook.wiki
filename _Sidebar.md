@@ -27,5 +27,5 @@
  * [Upgrade IRI](#upgrade-iri)
  * [Replace Database](#replace-database)
  * [FAQ](#faq)
- * [Commands Glossary](#commands-glossary)
+ * [Command Glossary](#command-glossary)
  * [Donations](#donations)

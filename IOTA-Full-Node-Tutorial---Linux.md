@@ -717,7 +717,15 @@ Alternatively, omit the `-f` and use `--no-pager` to view the logs.
 ## Replace Database
 At any time you can remove the existing database and start sync all over again. This is required if you know your database is corrupt (don't assume, use the community's help to verify such suspicion) or if you want your node to sync more quickly.
 
-Check the [FAQ](#where-can-i-get-a-fully-synced-database-to-help-kick-start-my-node), there's information on where to get and how to import an existing database.
+To remove an existing database:
+
+1. stop IRI: `systemctl stop iri`.
+
+2. delete the database: `rm -rf /var/lib/iri/target/mainnet*`
+
+3. start IRI: `systemctl start iri`
+
+If you want to import an already existing database, check the [FAQ](#where-can-i-get-a-fully-synced-database-to-help-kick-start-my-node) -- there's information on who to do that.
 
 
 # FAQ

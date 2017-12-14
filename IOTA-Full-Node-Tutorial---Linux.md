@@ -2,6 +2,11 @@
 
 # Welcome to the IOTA Full Node Installation wiki!
 
+
+## NOTE: the documentation has been migrated to [Readthedocs](http://iri-playbook.readthedocs.io/en/docs/index.html)
+
+## This documentation will soon be deprecated
+
 For a "click-'n-go" installation skip to: [Getting Started Quickly](#getting-started-quickly)
 
 In this installation we:

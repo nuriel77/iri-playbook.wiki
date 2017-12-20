@@ -3,4 +3,4 @@
 # Welcome to the IOTA Full Node Installation wiki!
 
 
-## NOTE: the documentation has been migrated to [Readthedocs](http://iri-playbook.readthedocs.io/en/latest/index.html)
+## NOTE: the documentation has been migrated to [Readthedocs](http://iri-playbook.readthedocs.io/en/master/index.html)

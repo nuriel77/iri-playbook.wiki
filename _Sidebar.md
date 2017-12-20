@@ -1,1 +1,0 @@
- * [Welcome](#welcome-to-the-IOTA-full-node-installation-wiki!)

@@ -96,6 +96,9 @@ Good luck!
 
 
 # Getting Started Quickly
+
+**NOTE** Please check the new documentation site: http://iri-playbook.readthedocs.io/en/master/getting-started-quickly.html
+
 You can skip most of the information in this tutorial should you wish to do so and go straight ahead to install the full node.
 
 There are just two little things you need to do first:
